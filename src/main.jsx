@@ -28,9 +28,39 @@ function FilePicker({ label, file, onChange }) {
   );
 }
 
+function parseMapping(markdown) {
+  return markdown
+    .split(/^##\s*Question\s+/im)
+    .slice(1)
+    .map((chunk) => {
+      const [head, ...rest] = chunk.split(/\*\*Answer:?\*\*:?/i);
+      const lines = head.split("\n");
+      return {
+        number: lines[0].trim().replace(/[:.]$/, ""),
+        question: lines.slice(1).join("\n").trim(),
+        answer: rest.join("**Answer:**").trim(),
+      };
+    });
+}
+
+function formatMarkdown(items) {
+  return (
+    "# Questions and Answers\n\n" +
+    items
+      .map(
+        (item) =>
+          `## Question ${item.number}\n\n> ${item.question.replace(/\n/g, "\n> ")}\n\n**Answer**\n\n${item.answer}\n`,
+      )
+      .join("\n---\n\n")
+  );
+}
+
 function MappingResults({ markdown }) {
+  const items = parseMapping(markdown);
+
   function downloadMapping() {
-    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+    const text = items.length ? formatMarkdown(items) : markdown;
+    const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -52,7 +82,24 @@ function MappingResults({ markdown }) {
         </div>
       </div>
 
-      <pre className="mapping-content">{markdown}</pre>
+      {items.length ? (
+        <div className="qa-list">
+          {items.map((item, index) => (
+            <article className="qa-item" key={`${item.number}-${index}`}>
+              <div className="qa-question">
+                <span className="qa-number">Q{item.number}</span>
+                <p>{item.question}</p>
+              </div>
+              <div className="qa-answer">
+                <span className="qa-label">Answer</span>
+                <p>{item.answer}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <pre className="mapping-content">{markdown}</pre>
+      )}
     </section>
   );
 }
@@ -231,11 +278,13 @@ function App() {
                         />
                       </div>
                       <div className="transcription">
-                        <div className="card-heading">
-                          Page {page.page}
-                          <span className="ready">OCR READY</span>
+                        <div className="transcription-inner">
+                          <div className="card-heading">
+                            Page {page.page}
+                            <span className="ready">OCR READY</span>
+                          </div>
+                          <pre>{page.transcription}</pre>
                         </div>
-                        <pre>{page.transcription}</pre>
                       </div>
                     </article>
                   ))}

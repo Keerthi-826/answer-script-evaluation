@@ -291,40 +291,36 @@ pre {
 }
 
 .page-card {
-  background: #101a35;
   border: 1px solid #2a3a68;
   border-radius: 14px;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  height: 764px;
   margin-bottom: 12px;
   overflow: hidden;
 }
 
 .page-image {
-  align-items: flex-start;
-  background: #070b17;
-  display: flex;
-  min-height: 0;
-  justify-content: center;
-  overflow: hidden;
-  padding: 0;
+  line-height: 0;
 }
 
 .page-image img {
-  border-radius: 4px;
-  max-height: 100%;
-  max-width: 100%;
-  object-fit: contain;
+  display: block;
+  height: auto;
+  width: 100%;
 }
 
+/* The transcription never sets the row height: the image does. */
 .transcription {
+  min-width: 0;
+  position: relative;
+}
+
+.transcription-inner {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
+  inset: 0;
   padding: 16px;
+  position: absolute;
 }
 
 .card-heading {
@@ -347,6 +343,64 @@ pre {
   margin: 14px 0 0;
   max-height: none;
   overflow: auto;
+}
+
+.qa-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.qa-item {
+  border: 1px solid #2a3a68;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.qa-question {
+  background: #16224a;
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.qa-number {
+  background: #9db0ff;
+  border-radius: 8px;
+  color: #0b1020;
+  flex: none;
+  font-size: 13px;
+  font-weight: 850;
+  height: fit-content;
+  padding: 4px 9px;
+}
+
+.qa-question p {
+  font-weight: 650;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.qa-answer {
+  padding: 16px 18px 18px;
+}
+
+.qa-label {
+  color: #9dffb4;
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.qa-answer p {
+  color: #d4dcf8;
+  line-height: 1.75;
+  margin: 0;
+  white-space: pre-wrap;
 }
 
 .empty {
@@ -405,7 +459,10 @@ pre {
   }
 
   .page-card {
-    height: auto;
     grid-template-columns: 1fr;
+  }
+
+  .transcription {
+    height: 320px;
   }
 }

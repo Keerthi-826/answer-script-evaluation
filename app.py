@@ -21,9 +21,9 @@ from PIL import Image
 DEFAULT_MODEL = os.getenv("QWEN_MODEL", "qwen3-vl:4b-instruct")
 DEFAULT_OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 PDF_RENDER_SCALE = 1.3
-OCR_MAX_NEW_TOKENS = 768
-MATCH_MAX_NEW_TOKENS = 4096
-MATCH_CONTEXT_TOKENS = int(os.getenv("QWEN_NUM_CTX", "32768"))
+OCR_MAX_NEW_TOKENS = 3072
+MATCH_MAX_NEW_TOKENS = 16384
+MATCH_CONTEXT_TOKENS = int(os.getenv("QWEN_NUM_CTX", "65536"))
 PROMPT = """
 Transcribe all handwritten and printed question/answer text visible in this page.
 
@@ -33,6 +33,11 @@ Rules:
 - Do not correct spelling or grammar.
 - Preserve paragraphs, line breaks, headings, question numbers and subquestion labels.
 - Preserve mathematical expressions, equations, symbols, lists and examples as accurately as possible.
+- Question labels at the start of an answer are a number followed by an optional
+  letter, such as "4 a)", "4(a)", "2 b)", "5)". The handwritten letter "a" is often
+  mistaken for the digit "0" (and "b" for "6", "l" for "1"). A label like "40)" is
+  almost certainly "4 a)". Read each label as number + letter when a letter fits the
+  surrounding sequence (4 a), 4 b), 4 c)...), and write it as "4 a)".
 - Do not invent missing text.
 - If a word or short section cannot be read, write [UNCLEAR].
 - Include crossed-out text only if it is still clearly intended as content.
@@ -48,71 +53,73 @@ Rules:
 
 def matching_prompt(question_text: str, answer_text: str) -> str:
     return f"""
-You are an examination-paper and handwritten-answer matching assistant.
+Process every question and numbered subquestion in the exact order and with the
+exact numbering shown in the QUESTION PAPER. For each one, copy the complete
+question text, then immediately give its complete corresponding answer. Never
+reorder or renumber items based on the answer booklet.
 
-OBJECTIVE
-Match each question in the QUESTION PAPER with the student's corresponding
-complete answer in the ANSWER BOOKLET. The final document must be ordered
-according to the question paper, even if answers are written in another order.
+Match answers primarily by the student's question/subquestion number; use answer
+content and context only to resolve missing or inconsistent numbering. Copy
+answers faithfully from the answer booklet, including continuations across pages.
+Do not invent or summarize answers. If no answer can be identified, write exactly:
+ANSWER NOT FOUND.
 
-QUESTION PAPER TRANSCRIPTION
+Answers must be copied IN FULL, word for word, from the first line of the student's
+answer to its last line: every paragraph, bullet, step, equation, example and
+diagram label. Never shorten, abbreviate, paraphrase, or replace text with "..."
+or "etc.". Do not stop partway through an answer. An answer ends only where the
+student starts the answer to a different question. Each part of the booklet belongs
+to exactly one question; never repeat the same text under two questions.
+
+OCR LABEL ERRORS: the answer booklet was read by handwriting recognition, so the
+student's labels are often garbled. Letters get read as digits or vice versa: "4 a)"
+may appear as "40)", "4o)", "4 0", "4)" or "u a)"; "b" as "6"; "l" as "1"; "S" as "5".
+Never conclude "ANSWER NOT FOUND" just because the exact label is missing. Before
+doing so, look for a garbled variant of the label, and use the sequence: answers
+appear in order, so the text between the answer for the previous question and the
+answer for the next question (e.g. between "3 b)" and "4 b)") belongs to the
+question in between (4 a)). Only write ANSWER NOT FOUND if the booklet truly has
+no text for that question.
+
+WHERE AN ANSWER STARTS: an answer begins at the FIRST line the student wrote for
+that question, which is the line holding the question label (for example "Q2 a)",
+"2(b)", "Ans:", "(4)") or, if there is no label, the first line after the previous
+answer ends. Include that opening line and any heading, label, mark count, or
+introductory sentence before the main content. Never begin an answer in the middle
+of a paragraph or skip its opening lines. Text at the top of a new page that
+continues the previous answer belongs to the previous answer; text at the top of a
+page that starts a new question belongs to that new question from its first word.
+Before writing each answer, locate its first line in the answer booklet and start
+copying from exactly that line.
+
+QUESTION NUMBERS: the heading must use the label printed in the QUESTION PAPER,
+character for character. If Part A is labelled a, b, c, d, e, the headings are
+"## Question a", "## Question b", and so on, NOT 1a, 1b, 1c. Part B labels such as
+1a, 1b, 2... are used only for the Part B questions that carry them. Do not
+convert, add, or drop digits or letters. The student may have written different
+numbers (e.g. 1a for the first Part A question); that affects only where you find
+the answer, never the heading.
+
+Part A has five separate questions; include all five. In Part B, output every
+printed question separately in paper order; treat "OR" options as separate
+questions and do not combine them.
+
+QUESTION PAPER:
 <QUESTION_PAPER>
 {question_text}
 </QUESTION_PAPER>
 
-ANSWER BOOKLET TRANSCRIPTION
+ANSWER BOOKLET:
 <ANSWER_BOOKLET>
 {answer_text}
 </ANSWER_BOOKLET>
 
-MATCHING RULES
-1. Include every question and subquestion from the question paper in its original order.
-2. ALWAYS match answers to questions by the question/subquestion number the student
-   wrote (e.g. "1 a)", "4b)", "3. a)"). The student's numbering is the primary and
-   most reliable indicator of which question they intended to answer. Use content-based
-   matching only as a fallback when the student did not write any question number.
-3. Even when two questions have similar or overlapping topics, each answer must be
-   assigned ONLY to the question number the student labelled it with. Never duplicate
-   an answer across multiple questions because of topic similarity.
-4. Use the answer booklet as the source of answers. Never write a new/model answer
-   from your own knowledge.
-5. Preserve the full answer as transcribed. Do not summarize, shorten, paraphrase,
-   or omit explanations, examples, equations, lists, or conclusion paragraphs.
-6. If an answer continues across pages, combine its parts in their logical order.
-7. Keep answers to subquestions separate when the paper has subparts.
-8. If no corresponding answer can be identified, use:
-   [ANSWER NOT FOUND]
-9. If more than one answer could match and you cannot confidently decide, use:
-   [MATCH UNCERTAIN - MANUAL REVIEW REQUIRED]
-   You may briefly state the ambiguity in a separate match note.
-10. Preserve [UNCLEAR] and [OCR FAILED] markers. Do not guess missing text.
-11. Do not invent question text. If the OCR shows a page marker, do not treat it as
-    an examination question.
-12. Ignore institutional watermarks, college names, and boilerplate text (e.g.
-    "VIGNANA JYOTHI", "TAMASOMA JYOTIRGAMAYA", "START FROM HERE",
-    "WRITE ON BOTH SIDES OF EACH SHEET"). These are not answers or questions.
-13. If the answer booklet contains extra answers that do not match a question, list
-    them at the end under "Unmatched answer-booklet content" instead of discarding them.
-14. If a question has internal subparts, reproduce the complete question and map each
-    subpart to its corresponding answer where possible.
+Use this format for every item:
+## Question [exact question-paper number]
+[Complete question text exactly as printed]
+**Answer:** [complete answer or ANSWER NOT FOUND]
 
-OUTPUT FORMAT
-# Questions and Matched Answers
-
-## Question 1
-[Full question text, including its subparts]
-
-**Answer:**
-[Complete corresponding answer from the answer booklet]
-
-**Match status:** Matched / Answer not found / Manual review required
-
-Continue in exact question-paper order for all questions.
-
-At the end, include "## Unmatched answer-booklet content" only if there is answer content
-that could not be assigned to any question. Quote that content faithfully.
-
-Return only the matched document. Do not add an introduction or summary.
+Return only these question-and-answer entries.
 """
 
 
@@ -158,18 +165,27 @@ def generate(
     payload: dict[str, Any] = {
         "model": model,
         "prompt": prompt,
-        "stream": False,
+        "stream": True,
         "options": options,
     }
     if image is not None:
         payload["images"] = [image_as_base64(image)]
-    response = requests.post(
+    chunks = []
+    with requests.post(
         f"{ollama_url.rstrip('/')}/api/generate",
         json=payload,
+        stream=True,
         timeout=1800,
-    )
-    response.raise_for_status()
-    return response.json().get("response", "").strip()
+    ) as response:
+        response.raise_for_status()
+        for line in response.iter_lines():
+            if not line:
+                continue
+            event = json.loads(line)
+            if "error" in event:
+                raise RuntimeError(event["error"])
+            chunks.append(event.get("response", ""))
+    return "".join(chunks).strip()
 
 
 def transcribe_page(image: Image.Image, model: str, ollama_url: str) -> str:
