@@ -4,3 +4,13 @@ requests>=2.31.0
 fastapi>=0.115.0
 python-multipart>=0.0.9
 uvicorn[standard]>=0.30.0
+
+# Agents 2 and 3 (retrieval + evaluation)
+numpy>=2.0
+faiss-cpu>=1.12.0
+rank-bm25>=0.2.2
+rapidfuzz>=3.9.0
+pytesseract>=0.3.13   # also needs the Tesseract binary (winget install UB-Mannheim.TesseractOCR)
+
+# Tests
+pytest>=8.0
