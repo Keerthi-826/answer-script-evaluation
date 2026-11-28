@@ -1,0 +1,34 @@
+{
+  "_note": "Transcribed by hand from the photographed examiner grids in docs/teachers-eval (A06, A32, A43). null = the teacher left the cell blank (question not answered). Please re-check against the photos.",
+  "_checks": "Part A (5 x 2) + Part B (two 8-mark units + one 4-mark unit) = 30. The three finals below equal the sum of the cells.",
+  "S06": {
+    "final": 28,
+    "marks": {"A-a": 2, "A-b": 2, "A-c": 2, "A-d": 1, "A-e": 2,
+              "B-1a": 4, "B-1b": 4, "B-2a": null, "B-2b": null,
+              "B-3a": null, "B-3b": null, "B-4a": 4, "B-4b": 4,
+              "B-5": 3, "B-6": null}
+  },
+  "S32": {
+    "final": 25,
+    "marks": {"A-a": 1, "A-b": 2, "A-c": 2, "A-d": 1, "A-e": 2,
+              "B-1a": null, "B-1b": null, "B-2a": 4, "B-2b": 4,
+              "B-3a": null, "B-3b": null, "B-4a": 4, "B-4b": 3,
+              "B-5": 2, "B-6": null}
+  },
+  "S43": {
+    "final": 30,
+    "note": "Part A (d) is written like a 3 but the maximum is 2, and the final of 30 only adds up with 2.",
+    "marks": {"A-a": 2, "A-b": 2, "A-c": 2, "A-d": 2, "A-e": 2,
+              "B-1a": 4, "B-1b": 4, "B-2a": null, "B-2b": null,
+              "B-3a": null, "B-3b": null, "B-4a": 4, "B-4b": 4,
+              "B-5": null, "B-6": 4}
+  },
+  "S42": {
+    "final": 30,
+    "note": "Fresh script, not used for tuning. Part A all 2s; Part B 1a/1b/4a/4b/5 = 4 each.",
+    "marks": {"A-a": 2, "A-b": 2, "A-c": 2, "A-d": 2, "A-e": 2,
+              "B-1a": 4, "B-1b": 4, "B-2a": null, "B-2b": null,
+              "B-3a": null, "B-3b": null, "B-4a": 4, "B-4b": 4,
+              "B-5": 4, "B-6": null}
+  }
+}

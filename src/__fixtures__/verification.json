@@ -1,0 +1,40 @@
+{
+  "job_id": "job-1111-aaaa",
+  "exam_id": "feb4460eaf88",
+  "model": "gemma3:4b",
+  "vision_model": "qwen3-vl:4b-instruct",
+  "prompt_version": "verify-v1",
+  "policy": "flag_only",
+  "questions": [
+    {
+      "qid": "A-b", "question": "What is the Software Crisis?", "answer": "Software crisis refers to failed projects and poor planning.",
+      "selected_because": ["low_score_on_attempt"], "audit": false,
+      "regrade": {"awarded": 2.0, "status": "graded", "justification": "Defines the crisis and gives causes.",
+                  "criteria": [{"id": "c1", "verdict": "full", "awarded": 2.0, "quote": "failed projects and poor planning", "items": []}]},
+      "vision": {"checked": false}, "agreement": "disputed", "primary_awarded": 0.0, "verifier_awarded": 2.0, "delta": 2.0,
+      "max_marks": 2.0, "grader_flags": [], "needs_review": true, "review_priority": 0.81,
+      "reasons": ["verifier gives 2, grader gave 0"], "final_awarded": 0.0,
+      "grader_justification": "The answer does not mention time, cost or quality.", "answer_pages": [7]
+    },
+    {
+      "qid": "B-6", "question": "Draw a UML Class Diagram for an Online Shopping System.", "answer": "Class diagram shows classes.",
+      "selected_because": ["visual:diagram_question"], "audit": false,
+      "regrade": {"awarded": 3.5, "status": "graded", "justification": "Classes are drawn.", "criteria": []},
+      "vision": {"checked": true, "drawn": true, "awarded": 4.0, "note": "A UML class diagram is drawn.", "pages": [10, 11]},
+      "agreement": "agree", "primary_awarded": 3.5, "verifier_awarded": 3.5, "delta": 0.0, "max_marks": 4.0,
+      "grader_flags": ["diagram_question"], "needs_review": true, "review_priority": 0.4,
+      "reasons": ["the page image changes the mark from 3.5 to 4"], "final_awarded": 3.5,
+      "grader_justification": "Classes listed but attributes missing.", "answer_pages": [10]
+    },
+    {
+      "qid": "B-2b", "question": "Explain the types of feasibility.", "answer": "Operational, legal, schedule, economic.",
+      "selected_because": ["full_check"], "audit": false,
+      "regrade": {"awarded": 4.0, "status": "graded", "justification": "All four given.", "criteria": []},
+      "vision": {"checked": false}, "agreement": "agree", "primary_awarded": 4.0, "verifier_awarded": 4.0, "delta": 0.0,
+      "max_marks": 4.0, "grader_flags": [], "needs_review": false, "review_priority": 0.0, "reasons": [],
+      "final_awarded": 4.0, "grader_justification": "All types named.", "answer_pages": [2]
+    }
+  ],
+  "script": {"checked": 3, "selected": 3, "disputed": 1, "confidence": 0.8, "audit_error_rate": null,
+             "review_queue": ["A-b", "B-6"]}
+}

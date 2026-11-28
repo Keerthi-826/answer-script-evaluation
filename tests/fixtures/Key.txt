@@ -1,0 +1,196 @@
+Document: SOFTWARE ENGINEERING KEY (CSBS)
+Examination: B.Tech II Year I-Semester Sessional Examination-I, September-2026
+
+PART-A: Short Answer Questions – 2 Marks
+
+Q1. Mention any two characteristics of a good software product.
+Answer: Two characteristics of good software are:
+1. Reliability: The software should perform correctly and consistently.
+2. Maintainability: The software should be easy to modify, correct, and enhance.
+
+Q2. What is the Software Crisis?
+Answer: The Software Crisis refers to the difficulties experienced in developing large and complex software systems within the required time, cost, and quality constraints.
+
+Q3. Differentiate between functional and non-functional requirements with one example for each.
+Answer:
+- Functional requirements specify what the system should do, such as "The system shall allow users to log in using a username and password."
+- Non-functional requirements specify how well the system should perform, such as "The system shall respond to a user request within 2 seconds."
+
+Q4. What is requirements elicitation? Mention any two elicitation techniques.
+Answer:
+Requirements elicitation is the process of discovering, collecting, and understanding the requirements of stakeholders for a software system.
+Two elicitation techniques are:
+1. Interviews
+2. Questionnaires
+Other techniques include observation, brainstorming, and prototyping.
+
+Q5. What is a Use Case in UML? Mention the purpose of an actor and system boundary in a Use Case diagram.
+Answer:
+A Use Case represents a specific functionality or service provided by a system to an external user or system.
+- Actor: Represents an external user, device, or system that interacts with the software.
+- System Boundary: Defines the scope of the system by showing which functionalities are inside the system.
+
+PART-B: Long Answer Questions – 4 Marks
+
+UNIT-I
+Q1(a). Explain the Generic Process Framework of Software Engineering.
+Answer:
+The Generic Process Framework provides a common structure for software development. It consists of the following major activities:
+1. Communication: Understanding customer requirements and defining the project's objectives.
+2. Planning: Estimating resources, cost, effort, and schedule and preparing a project plan.
+3. Modeling: Performing analysis and designing the software architecture, data, interfaces, and components.
+4. Construction: Coding the software and performing testing to identify and correct defects.
+5. Deployment: Delivering the software to customers, obtaining feedback, and providing support and maintenance.
+These activities provide a systematic approach to developing software and can be adapted to different process models.
+
+Q1(b). Explain the Waterfall Model and Incremental Model. Give one advantage of each.
+Answer:
+Waterfall Model:
+The Waterfall Model is a sequential software development model in which each phase is completed before the next phase begins.
+Typical phases are:
+Requirements → Design → Implementation → Testing → Deployment → Maintenance
+Advantage: It is simple to understand and manage when requirements are stable and clearly defined.
+Incremental Model:
+In the Incremental Model, the software is developed and delivered in multiple small increments. Each increment adds new functionality to the previous release.
+Advantage: Customers can receive and use useful functionality early, and feedback can be incorporated into later increments.
+
+Q2(a). Explain the Spiral Model and Agile Scrum Model.
+Answer:
+Spiral Model:
+The Spiral Model is a risk-driven software development model that combines iterative development with systematic risk analysis.
+Each cycle generally includes:
+1. Planning and objective setting
+2. Risk analysis
+3. Engineering and development
+4. Customer evaluation and planning for the next cycle
+It is suitable for large and high-risk projects.
+Agile Scrum Model:
+Scrum is an Agile framework in which software is developed incrementally through short iterations called Sprints. A Sprint generally lasts 1–4 weeks.
+Important Scrum elements include:
+- Product Backlog: List of required features and work.
+- Sprint: Short development cycle.
+- Daily Scrum: Short daily team meeting.
+- Sprint Review: Demonstration of completed work.
+- Sprint Retrospective: Team discussion to improve the development process.
+Scrum emphasizes customer feedback, teamwork, adaptability, and frequent delivery of working software.
+
+Q2(b). What is a Feasibility Study? Explain its major types.
+Answer:
+A Feasibility Study determines whether a proposed software project is practical and worth implementing before significant development resources are committed.
+Major types are:
+1. Technical Feasibility: Determines whether the required hardware, software, technology, and technical skills are available.
+2. Economic Feasibility: Evaluates whether the expected benefits justify the development and operational costs.
+3. Operational Feasibility: Determines whether the proposed system can effectively operate within the organization's existing environment and meet user needs.
+4. Legal Feasibility: Checks compliance with applicable laws, regulations, licenses, contracts, and data-protection requirements.
+5. Schedule Feasibility: Determines whether the project can be completed within the required time frame.
+A feasibility study helps management decide whether to proceed, modify, or reject the proposed software project.
+
+UNIT-II
+Q3(a). Explain the major requirements elicitation techniques used in Requirements Engineering.
+Answer:
+Requirements elicitation is the process of gathering requirements from customers, users, and other stakeholders.
+Important techniques include:
+1. Interviews: Direct discussions with stakeholders to understand their needs, expectations, and problems.
+2. Questionnaires: A set of structured questions distributed to a large number of users to collect information efficiently.
+3. Observation: Analysts observe users performing their actual tasks to identify requirements that may not be explicitly stated.
+4. Brainstorming: Stakeholders and developers generate and discuss ideas collectively to identify possible requirements.
+5. Prototyping: A preliminary version of the system is developed to help users visualize the system and provide feedback.
+These techniques can be combined to obtain complete and accurate requirements.
+
+Q3(b). Construct a decision table for an online library book issue system.
+Question: A student can borrow a book only if the student is a valid member and has no overdue books. If both conditions are satisfied, the book is issued; otherwise, the request is rejected.
+Answer:
+The conditions are:
+- C1: Student is a valid member.
+- C2: Student has no overdue books.
+The actions are:
+- A1: Issue the book.
+- A2: Reject the request.
+Decision Table:
+Conditions / Actions	Rule 1	Rule 2	Rule 3	Rule 4
+Valid member? (C1)	Y	Y	N	N
+No overdue books? (C2)	Y	N	Y	N
+Issue book (A1)	X	–	–	–
+Reject request (A2)	–	X	X	X
+Explanation:
+The book is issued only when both C1 and C2 are true. In all other combinations, the request is rejected. The decision table clearly represents the relationship between conditions and system actions.
+
+Q4(a). A college wants to develop an online course registration system. Identify suitable functional and non-functional requirements for the system and explain the difference between them.
+Answer:
+For an online course registration system, suitable requirements are:
+Functional Requirements:
+1. The system shall allow students to log in using their credentials.
+2. The system shall allow students to search and select courses.
+3. The system shall check course prerequisites before registration.
+4. The system shall allow students to view and cancel registered courses.
+Non-functional Requirements:
+1. The system should provide a response within 2 seconds under normal load.
+2. Only authorized users should be allowed to access student information.
+3. The system should be available 24 × 7, except during scheduled maintenance.
+Difference:
+Functional requirements specify the services or functions the system must provide, whereas non-functional requirements specify quality attributes and constraints such as performance, security, and availability.
+
+Q4(b). Explain the structure and characteristics of a good Software Requirements Specification (SRS).
+Answer:
+An SRS (Software Requirements Specification) is a document that describes the functional and non-functional requirements of a software system.
+Typical SRS Structure:
+1. Introduction: Purpose, scope, definitions, and references.
+2. Overall Description: Product perspective, users, constraints, and assumptions.
+3. Specific Requirements: Functional requirements, non-functional requirements, interfaces, and system constraints.
+4. Appendices/Supporting Information: Additional relevant information.
+Characteristics of a Good SRS:
+- Correct: Represents actual stakeholder needs.
+- Complete: Contains all necessary requirements.
+- Unambiguous: Each requirement has only one interpretation.
+- Consistent: Requirements do not conflict with each other.
+- Verifiable: Requirements can be tested or verified.
+- Traceable: Each requirement can be tracked throughout development.
+
+UNIT-III
+Q5. Develop a Use Case model for an Online Library Management System. Identify suitable actors, use cases, and explain the relationships between the use cases.
+Answer:
+For an Online Library Management System, the following actors and use cases can be identified:
+Actors:
+1. Student/Member
+2. Librarian
+3. Administrator
+Major Use Cases:
+- Login
+- Search Book
+- Issue Book
+- Return Book
+- Reserve Book
+- Manage Books
+- Manage Members
+- Generate Reports
+Possible Relationships:
+- <<include>>: Issue Book can include Check Member Validity because member validity must always be checked.
+- <<extend>>: Reserve Book can extend Search Book when the required book is unavailable.
+- Generalization: Student and Faculty can be specialized types of a general Member actor.
+System Boundary:
+All library-related use cases are placed inside the Library Management System boundary, while Student, Librarian, and Administrator remain outside the boundary as actors.
+Use Case Diagram (Page 7):
+The diagram represents Member as a general actor, with Student and Faculty as specialized actors. It also shows the library functions within the system boundary.
+
+Q6. Develop a UML Class Diagram for a simple Online Shopping System and explain the major classes and relationships.
+Answer:
+A simple Online Shopping System can contain the following classes:
+1. Customer
+2. Order
+3. OrderItem
+4. Product
+Explanation:
+- Customer: Stores customer information and can place orders.
+- Order: Represents an order placed by a customer.
+- OrderItem: Represents individual products included in an order.
+- Product: Contains details such as product ID, name, and price.
+- A Customer can place multiple Orders.
+- An Order contains multiple OrderItems.
+- Each OrderItem refers to a Product.
+Thus, the class diagram represents the static structure of the Online Shopping System and the relationships between its classes.
+UML Class Diagram (Page 8):
+The diagram shows the following relationships:
+- Customer (1) → Order (*): One customer can place multiple orders.
+- Order (1) → OrderItem (*): One order contains multiple order items.
+- OrderItem (*) → Product (1): Each order item refers to one product.
+The class diagram includes attributes and methods for Customer, Order, OrderItem, and Product.

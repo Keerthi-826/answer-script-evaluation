@@ -1,0 +1,33 @@
+{
+  "description": "Relevance is judged on chunk TEXT: a chunk is relevant if it contains at least `min_terms` of `terms` (lowercase substrings). `expect` is 'found' (should be in the books) or 'none' (the key is the only reference, so retrieval should return nothing relevant).",
+  "queries": [
+    {"qid": "A-a", "query": "Mention any two characteristics of a good software product.", "expect": "found",
+     "terms": ["maintainability", "dependability", "efficiency", "acceptability", "reliability", "usability", "correctness", "robustness"], "min_terms": 3},
+    {"qid": "A-b", "query": "What is the Software Crisis?", "expect": "found",
+     "terms": ["software crisis"], "min_terms": 1},
+    {"qid": "A-c", "query": "Differentiate between functional and non-functional requirements with one example for each.", "expect": "found",
+     "terms": ["functional requirements", "non-functional requirements"], "min_terms": 2},
+    {"qid": "A-d", "query": "What is requirements elicitation? Mention any two elicitation techniques.", "expect": "found",
+     "terms": ["elicitation", "interview", "ethnography", "scenarios", "stakeholders"], "min_terms": 3},
+    {"qid": "A-e", "query": "What is a Use Case in UML? Mention the purpose of an actor and system boundary in a Use Case diagram.", "expect": "found",
+     "terms": ["use case", "actor"], "min_terms": 2},
+    {"qid": "B-1a", "query": "Explain the Generic Process Framework of Software Engineering.", "expect": "none",
+     "terms": ["communication", "planning", "modeling", "construction", "deployment"], "min_terms": 5},
+    {"qid": "B-1b", "query": "Discuss the Waterfall Model and Incremental Model. Give one advantage of each.", "expect": "found",
+     "terms": ["waterfall", "incremental"], "min_terms": 2},
+    {"qid": "B-2a", "query": "Explain the Spiral Model and Agile Scrum Model.", "expect": "found",
+     "terms": ["spiral", "scrum", "sprint"], "min_terms": 1},
+    {"qid": "B-2b", "query": "What is a Feasibility Study? Explain its major types.", "expect": "found",
+     "terms": ["feasibility"], "min_terms": 1},
+    {"qid": "B-3a", "query": "Write the major requirements elicitation techniques used in Requirements Engineering.", "expect": "found",
+     "terms": ["elicitation", "interview", "ethnography", "scenarios", "stakeholders"], "min_terms": 3},
+    {"qid": "B-4a", "query": "A college wants to develop an online course registration system. Identify suitable functional and non-functional requirements for the system and explain the difference between them.", "expect": "found",
+     "terms": ["functional requirements", "non-functional requirements"], "min_terms": 2},
+    {"qid": "B-4b", "query": "Explain the structure and characteristics of a good Software Requirements Specification (SRS).", "expect": "found",
+     "terms": ["requirements document", "specification"], "min_terms": 2},
+    {"qid": "B-5", "query": "Develop a Use Case model for an Online Library Management System. Identify suitable actors, use cases, and explain the relationships between the use cases.", "expect": "found",
+     "terms": ["use case", "actor"], "min_terms": 2},
+    {"qid": "B-6", "query": "Draw a UML Class Diagram for a simple Online Shopping System and explain the major classes and relationships.", "expect": "found",
+     "terms": ["class diagram", "association", "classes"], "min_terms": 2}
+  ]
+}

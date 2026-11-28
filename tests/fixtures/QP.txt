@@ -1,0 +1,61 @@
+VNR VIGNANA JYOTHI INSTITUTE OF ENGINEERING AND TECHNOLOGY (AUTONOMOUS)
+
+Course Code: 25PC1CB205
+Regulation: R25
+Examination: B.Tech II Year I-Semester Sessional Examination-I, September-2026
+Subject: SOFTWARE ENGINEERING (CSBS)
+Time: 2 Hours
+Date of Examination: 03-09-2026
+Maximum Marks: 30
+
+PART-A
+5 × 2M = 10 Marks
+
+All Questions are compulsory.
+
+a) Mention any two characteristics of a good software product.
+
+b) What is the Software Crisis?
+
+c) Differentiate between functional and non-functional requirements with one example for each.
+
+d) What is requirements elicitation? Mention any two elicitation techniques.
+
+e) What is a Use Case in UML? Mention the purpose of an actor and system boundary in a Use Case diagram.
+
+PART-B
+2 × 8M = 16 Marks, 1 × 4M = 4 Marks
+
+Answer any ONE question from each Unit.
+UNIT-I
+1.
+a) Explain the Generic Process Framework of Software Engineering. (4M)
+
+b) Discuss the Waterfall Model and Incremental Model. Give one advantage of each. (4M)
+
+OR
+
+2.
+a) Explain the Spiral Model and Agile Scrum Model. (4M)
+
+b) What is a Feasibility Study? Explain its major types. (4M)
+UNIT-II
+3.
+a) Write the major requirements elicitation techniques used in Requirements Engineering. (4M)
+
+b) Construct a decision table for an online library book issue system based on the following conditions: a student can borrow a book only if the student is a valid member and has no overdue books. If both conditions are satisfied, the book is issued; otherwise, the request is rejected. (4M)
+
+OR
+
+4.
+a) A college wants to develop an online course registration system. Identify suitable functional and non-functional requirements for the system and explain the difference between them. (4M)
+
+b) Explain the structure and characteristics of a good Software Requirements Specification (SRS). (4M)
+UNIT-III
+5.
+Develop a Use Case model for an Online Library Management System. Identify suitable actors, use cases, and explain the relationships between the use cases. (4M)
+
+OR
+
+6.
+Draw a UML Class Diagram for a simple Online Shopping System and explain the major classes and relationships. (4M)

@@ -8,3 +8,7 @@ __pycache__/
 docs/*.pdf
 docs/*.txt
 docs/*.md
+docs/scripts
+docs/teachers-eval
+# Saved stage outputs (OCR, mappings, rubrics, knowledge bases, textbooks)
+data/

@@ -1,0 +1,737 @@
+{
+  "job_id": "mixed",
+  "exam_id": "feb4460eaf88",
+  "questions": [
+    {
+      "qid": "A-a",
+      "part": "A",
+      "main": "A-a",
+      "or_group": null,
+      "question": "Mention any two characteristics of a good software product.",
+      "max_marks": 2.0,
+      "awarded": 2.0,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "any_n",
+          "point": "Mentions two characteristics of a good software product",
+          "marks": 2.0,
+          "n": 2,
+          "marks_each": 1.0,
+          "verdict": "full",
+          "awarded": 2.0,
+          "quote": "",
+          "items": [
+            {
+              "name": "Efficiency",
+              "quote": "efficiency",
+              "origin": "alternative",
+              "source_ids": [
+                "ghz2:ch2:2.2:p20:c4"
+              ]
+            },
+            {
+              "name": "Usability",
+              "quote": "usability",
+              "origin": "alternative",
+              "source_ids": [
+                "ghz2:ch2:2.2:p20:c4"
+              ]
+            }
+          ],
+          "rejected_items": [],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "Efficiency is supported by textbook; usability is not in rubric but implied in performance and usability context, so partially valid.",
+      "evidence": [
+        "som9:ch1:1.1.1:p8:c2",
+        "ghz2:ch2:2.2:p20:c4"
+      ],
+      "flags": [
+        "alternative_credit"
+      ],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "evidence_sources": [
+        "Sommerville 9e, §1.1.1, pp. 8-9",
+        "Ghezzi et al. 2e, §2.2, pp. 20-21"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 2.0,
+      "counted": true
+    },
+    {
+      "qid": "A-b",
+      "part": "A",
+      "main": "A-b",
+      "or_group": null,
+      "question": "What is the Software Crisis?",
+      "max_marks": 2.0,
+      "awarded": 0.0,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the Software Crisis as the difficulties in developing large and complex software systems within required time, cost, and quality constraints",
+          "marks": 2.0,
+          "verdict": "none",
+          "awarded": 0.0,
+          "quote": "",
+          "items": [],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "Student's answer misrepresents the software crisis as a crash scenario, not the core issue of cost, time, and quality constraints.",
+      "evidence": [
+        "ghz2:ch1:1.2:p4:c4",
+        "som9:ch1:1.1:p5:c2",
+        "som9:ch1:intro:p4:c2"
+      ],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "evidence_sources": [
+        "Ghezzi et al. 2e, §1.2, p. 4",
+        "Sommerville 9e, §1.1, pp. 5-6",
+        "Sommerville 9e, Ch. 1 introduction, pp. 4-5"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 0.0,
+      "counted": true
+    },
+    {
+      "qid": "A-c",
+      "part": "A",
+      "main": "A-c",
+      "or_group": null,
+      "question": "Differentiate between functional and non-functional requirements with one example for each.",
+      "max_marks": 2.0,
+      "awarded": 1.5,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines functional requirements as specifying what the system should do with an example",
+          "marks": 1.0,
+          "verdict": "full",
+          "awarded": 1.0,
+          "quote": "Functional requirements specify what the system should do, for example allowing the user to log in with a username and password.",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Defines non-functional requirements as specifying how well the system should perform with an example",
+          "marks": 1.0,
+          "verdict": "partial",
+          "awarded": 0.5,
+          "quote": "Non-functional requirements are the other requirements.",
+          "items": [],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "Functional requirement is clearly defined with example; non-functional lacks specific performance or quality example.",
+      "evidence": [
+        "som9:ch4:4.1.2:p87:c1",
+        "som9:ch4:4.1.2:p87:c2",
+        "som9:ch4:4.1:p84:c1"
+      ],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "evidence_sources": [
+        "Sommerville 9e, §4.1.2, p. 87",
+        "Sommerville 9e, §4.1.2, pp. 87-88",
+        "Sommerville 9e, §4.1, pp. 84-85"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 1.5,
+      "counted": true
+    },
+    {
+      "qid": "A-d",
+      "part": "A",
+      "main": "A-d",
+      "or_group": null,
+      "question": "What is requirements elicitation? Mention any two elicitation techniques.",
+      "max_marks": 2.0,
+      "awarded": 1.5,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines requirements elicitation as the process of discovering, collecting, and understanding the requirements of stakeholders for a software system",
+          "marks": 0.6667,
+          "verdict": "full",
+          "awarded": 0.6667,
+          "quote": "interviews and observation",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Mentions any two elicitation techniques from the list: Interviews, Questionnaires",
+          "marks": 1.3333,
+          "n": 2,
+          "marks_each": 0.6667,
+          "verdict": "partial",
+          "awarded": 0.6667,
+          "quote": "",
+          "items": [
+            {
+              "name": "Interviews",
+              "quote": "interviews",
+              "origin": "key",
+              "source_ids": []
+            }
+          ],
+          "rejected_items": [
+            {
+              "name": "Observation",
+              "reason": "not in the key's list and not backed by the textbook"
+            }
+          ],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "Interviews are covered in rubric and textbook; observation is not in rubric but supported by textbook passage.",
+      "evidence": [
+        "som9:ch4:4.5.2:p104:c2",
+        "som9:ch4:4.5.1:p103:c1"
+      ],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "evidence_sources": [
+        "Sommerville 9e, §4.5.2, pp. 104-105",
+        "Sommerville 9e, §4.5.1, pp. 103-104"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 1.3334,
+      "counted": true
+    },
+    {
+      "qid": "A-e",
+      "part": "A",
+      "main": "A-e",
+      "or_group": null,
+      "question": "What is a Use Case in UML? Mention the purpose of an actor and system boundary in a Use Case diagram.",
+      "max_marks": 2.0,
+      "awarded": 0.0,
+      "status": "not_attempted",
+      "criteria": [],
+      "extra_credit": [],
+      "justification": "No answer was found for this question.",
+      "evidence": [],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "counted": true
+    },
+    {
+      "qid": "B-1a",
+      "part": "B",
+      "main": "B-1",
+      "or_group": "B-UNIT-I",
+      "question": "Explain the Generic Process Framework of Software Engineering.",
+      "max_marks": 4.0,
+      "awarded": 0.5,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the Generic Process Framework as a common structure for software development that provides a systematic approach and can be adapted to different process models",
+          "marks": 1.0,
+          "verdict": "partial",
+          "awarded": 0.5,
+          "quote": "The software development life cycle has these phases: requirements, design, coding, testing and maintenance. These are followed in every software project.",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Explains the five major activities of the framework: Communication, Planning, Modeling, Construction, Deployment",
+          "marks": 3.0,
+          "n": 3,
+          "marks_each": 1.0,
+          "verdict": "none",
+          "awarded": 0.0,
+          "quote": "",
+          "items": [],
+          "rejected_items": [],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "Student listed phases but failed to define the framework or explain any of the five core activities.",
+      "evidence": [
+        "ghz2:ch1:1.4:p7:c2",
+        "ghz2:ch1:1.3:p5:c3"
+      ],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "evidence_sources": [
+        "Ghezzi et al. 2e, §1.4, p. 7",
+        "Ghezzi et al. 2e, §1.3, pp. 5-6"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 0.5,
+      "counted": false
+    },
+    {
+      "qid": "B-1b",
+      "part": "B",
+      "main": "B-1",
+      "or_group": "B-UNIT-I",
+      "question": "Discuss the Waterfall Model and Incremental Model. Give one advantage of each.",
+      "max_marks": 4.0,
+      "awarded": 0.0,
+      "status": "not_attempted",
+      "criteria": [],
+      "extra_credit": [],
+      "justification": "No answer was found for this question.",
+      "evidence": [],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "counted": false
+    },
+    {
+      "qid": "B-2a",
+      "part": "B",
+      "main": "B-2",
+      "or_group": "B-UNIT-I",
+      "question": "Explain the Spiral Model and Agile Scrum Model.",
+      "max_marks": 4.0,
+      "awarded": 0.0,
+      "status": "not_attempted",
+      "criteria": [],
+      "extra_credit": [],
+      "justification": "No answer was found for this question.",
+      "evidence": [],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "counted": true
+    },
+    {
+      "qid": "B-2b",
+      "part": "B",
+      "main": "B-2",
+      "or_group": "B-UNIT-I",
+      "question": "What is a Feasibility Study? Explain its major types.",
+      "max_marks": 4.0,
+      "awarded": 4.0,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines a feasibility study as determining whether a proposed software project is practical and worth implementing before significant development resources are committed",
+          "marks": 1.0,
+          "verdict": "full",
+          "awarded": 1.0,
+          "quote": "A feasibility study checks whether a proposed project is practical and worth doing before money is spent.",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Explains the types of feasibility including Technical, Economic, Operational, Legal, and Schedule",
+          "marks": 3.0,
+          "n": 3,
+          "marks_each": 1.0,
+          "verdict": "full",
+          "awarded": 3.0,
+          "quote": "",
+          "items": [
+            {
+              "name": "Technical Feasibility",
+              "quote": "whether the technology and skills are available",
+              "origin": "key",
+              "source_ids": []
+            },
+            {
+              "name": "Economic Feasibility",
+              "quote": "whether the benefits are more than the costs",
+              "origin": "key",
+              "source_ids": []
+            },
+            {
+              "name": "Operational Feasibility",
+              "quote": "whether it will work in the organisation",
+              "origin": "key",
+              "source_ids": []
+            }
+          ],
+          "rejected_items": [],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "The student correctly defined feasibility and identified three of the five required types.",
+      "evidence": [
+        "ghz2:ch7:7.3:p391:c3",
+        "som9:ch4:4.4:p99:c1",
+        "ghz2:ch7:7.3:p391:c1"
+      ],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "evidence_sources": [
+        "Ghezzi et al. 2e, §7.3, pp. 391-392",
+        "Sommerville 9e, §4.4, pp. 99-100",
+        "Ghezzi et al. 2e, §7.3, p. 391"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 4.0,
+      "counted": true
+    },
+    {
+      "qid": "B-3a",
+      "part": "B",
+      "main": "B-3",
+      "or_group": "B-UNIT-II",
+      "question": "Write the major requirements elicitation techniques used in Requirements Engineering.",
+      "max_marks": 4.0,
+      "awarded": 0.0,
+      "status": "not_attempted",
+      "criteria": [],
+      "extra_credit": [],
+      "justification": "No answer was found for this question.",
+      "evidence": [],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "counted": true
+    },
+    {
+      "qid": "B-3b",
+      "part": "B",
+      "main": "B-3",
+      "or_group": "B-UNIT-II",
+      "question": "Construct a decision table for an online library book issue system based on the following conditions: a student can borrow a book only if the student is a valid member and has no overdue books. If both conditions are satisfied, the book is issued; otherwise, the request is rejected.",
+      "max_marks": 4.0,
+      "awarded": 3.0,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the two conditions: student is a valid member and student has no overdue books",
+          "marks": 1.0,
+          "verdict": "full",
+          "awarded": 1.0,
+          "quote": "Valid member?    Y  Y  N\nNo overdue books? Y  N  Y",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Identifies the two actions: issue the book and reject the request",
+          "marks": 1.0,
+          "verdict": "full",
+          "awarded": 1.0,
+          "quote": "Issue book        X  -  -\nReject request    -  X  X",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Constructs a decision table with conditions and actions in a clear format",
+          "marks": 1.0,
+          "verdict": "partial",
+          "awarded": 0.5,
+          "quote": "Decision table for library book issue\nConditions        R1 R2 R3\nValid member?     Y  Y  N\nNo overdue books? Y  N  Y\nIssue book        X  -  -\nReject request    -  X  X",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "all",
+          "point": "Lists the rules where both conditions are satisfied and the book is issued, and all other cases result in rejection",
+          "marks": 1.0,
+          "verdict": "partial",
+          "awarded": 0.5,
+          "quote": "Issue book        X  -  -\nReject request    -  X  X",
+          "items": [],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "The decision table includes the correct conditions and actions, but misses one rule combination where both conditions are satisfied.",
+      "evidence": [
+        "ghz2:ch5:5.5.1:p173:c3"
+      ],
+      "flags": [
+        "capped_by_structure",
+        "decision_table_incomplete",
+        "diagram_question"
+      ],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "structural_check": {
+        "conditions": 2,
+        "rules": 3,
+        "distinct_rules": 3,
+        "complete": false,
+        "missing_combinations": 1,
+        "actions": 2,
+        "ragged": false
+      },
+      "evidence_sources": [
+        "Ghezzi et al. 2e, §5.5.1, pp. 173-174"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 3.0,
+      "counted": true
+    },
+    {
+      "qid": "B-4a",
+      "part": "B",
+      "main": "B-4",
+      "or_group": "B-UNIT-II",
+      "question": "A college wants to develop an online course registration system. Identify suitable functional and non-functional requirements for the system and explain the difference between them.",
+      "max_marks": 4.0,
+      "awarded": 0.0,
+      "status": "not_attempted",
+      "criteria": [],
+      "extra_credit": [],
+      "justification": "No answer was found for this question.",
+      "evidence": [],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "counted": false
+    },
+    {
+      "qid": "B-4b",
+      "part": "B",
+      "main": "B-4",
+      "or_group": "B-UNIT-II",
+      "question": "Explain the structure and characteristics of a good Software Requirements Specification (SRS).",
+      "max_marks": 4.0,
+      "awarded": 0.0,
+      "status": "not_attempted",
+      "criteria": [],
+      "extra_credit": [],
+      "justification": "No answer was found for this question.",
+      "evidence": [],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "counted": false
+    },
+    {
+      "qid": "B-5",
+      "part": "B",
+      "main": "B-5",
+      "or_group": "B-UNIT-III",
+      "question": "Develop a Use Case model for an Online Library Management System. Identify suitable actors, use cases, and explain the relationships between the use cases.",
+      "max_marks": 4.0,
+      "awarded": 0.0,
+      "status": "not_attempted",
+      "criteria": [],
+      "extra_credit": [],
+      "justification": "No answer was found for this question.",
+      "evidence": [],
+      "flags": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "counted": false
+    },
+    {
+      "qid": "B-6",
+      "part": "B",
+      "main": "B-6",
+      "or_group": "B-UNIT-III",
+      "question": "Draw a UML Class Diagram for a simple Online Shopping System and explain the major classes and relationships.",
+      "max_marks": 4.0,
+      "awarded": 3.5,
+      "status": "graded",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines a UML Class Diagram as showing classes and their relationships in an Online Shopping System",
+          "marks": 0.5714,
+          "verdict": "full",
+          "awarded": 0.5714,
+          "quote": "Online shopping system class diagram. Classes: Customer, Order, OrderItem and Product. A Customer can place many Orders. An Order has many OrderItems. Each OrderItem refers to one Product. Customer has name, address and placeOrder(). Product has id, name and price.",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Lists the major classes: Customer, Order, OrderItem, Product",
+          "marks": 2.2856,
+          "n": 4,
+          "marks_each": 0.5714,
+          "verdict": "partial",
+          "awarded": 1.7142,
+          "quote": "",
+          "items": [
+            {
+              "name": "Customer",
+              "quote": "Customer",
+              "origin": "key",
+              "source_ids": []
+            },
+            {
+              "name": "Order",
+              "quote": "Order",
+              "origin": "key",
+              "source_ids": []
+            },
+            {
+              "name": "Product",
+              "quote": "Product",
+              "origin": "key",
+              "source_ids": []
+            }
+          ],
+          "rejected_items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Explains the relationships between classes: one customer can place multiple orders, one order contains multiple order items, each order item refers to one product",
+          "marks": 0.5714,
+          "verdict": "full",
+          "awarded": 0.5714,
+          "quote": "A Customer can place many Orders. An Order has many OrderItems. Each OrderItem refers to one Product.",
+          "items": [],
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "all",
+          "point": "Includes attributes and methods for each class in the diagram",
+          "marks": 0.5716,
+          "verdict": "full",
+          "awarded": 0.5716,
+          "quote": "Customer has name, address and placeOrder(). Product has id, name and price.",
+          "items": [],
+          "source_ids": []
+        }
+      ],
+      "extra_credit": [],
+      "justification": "All criteria are clearly met with correct content and structure.",
+      "evidence": [
+        "som9:ch5:5.3.1:p129:c1",
+        "som9:ch5:5.3.1:p130:c3"
+      ],
+      "flags": [
+        "diagram_question"
+      ],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "prompt_version": "grader-v1",
+      "rubric_source": "key",
+      "rubric_edited": false,
+      "evidence_sources": [
+        "Sommerville 9e, §5.3.1, pp. 129-130",
+        "Sommerville 9e, §5.3.1, pp. 130-131"
+      ],
+      "extra_marks": 0.0,
+      "raw_marks": 3.4286,
+      "counted": true
+    }
+  ],
+  "totals": {
+    "A": 5.0,
+    "B": 10.5,
+    "overall": 15.5,
+    "max": 30.0
+  },
+  "counted_qids": [
+    "A-a",
+    "A-b",
+    "A-c",
+    "A-d",
+    "A-e",
+    "B-2a",
+    "B-2b",
+    "B-3a",
+    "B-3b",
+    "B-6"
+  ],
+  "or_choices": {
+    "B-UNIT-I": {
+      "counted": "B-2",
+      "totals": {
+        "B-1": 0.5,
+        "B-2": 4.0
+      },
+      "both_answered": true
+    },
+    "B-UNIT-II": {
+      "counted": "B-3",
+      "totals": {
+        "B-3": 3.0,
+        "B-4": 0.0
+      },
+      "both_answered": false
+    },
+    "B-UNIT-III": {
+      "counted": "B-6",
+      "totals": {
+        "B-5": 0.0,
+        "B-6": 3.5
+      },
+      "both_answered": false
+    }
+  },
+  "flags": [
+    "or_mixed"
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "grader-v1",
+  "rubric_prompt_version": "rubric-v1"
+}

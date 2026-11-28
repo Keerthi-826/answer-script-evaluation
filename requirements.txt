@@ -14,3 +14,4 @@ pytesseract>=0.3.13   # also needs the Tesseract binary (winget install UB-Mannh
 
 # Tests
 pytest>=8.0
+httpx>=0.27  # FastAPI TestClient

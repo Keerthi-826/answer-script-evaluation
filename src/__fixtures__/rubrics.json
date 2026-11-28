@@ -1,0 +1,1120 @@
+{
+  "exam_id": "feb4460eaf88",
+  "prompt_version": "rubric-v1",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "kb_id": "se-sommerville9-ghezzi2",
+  "summary": {
+    "parts": {
+      "A": {
+        "questions": 5,
+        "countable_marks": 10.0
+      },
+      "B": {
+        "questions": 10,
+        "countable_marks": 20.0
+      }
+    },
+    "countable_total": 30.0,
+    "missing_marks": [],
+    "or_groups": [
+      "B-UNIT-I",
+      "B-UNIT-II",
+      "B-UNIT-III"
+    ]
+  },
+  "alignment": [
+    {
+      "key_label": "Q1",
+      "qid": "A-a",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q2",
+      "qid": "A-b",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q3",
+      "qid": "A-c",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q4",
+      "qid": "A-d",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q5",
+      "qid": "A-e",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q1(a)",
+      "qid": "B-1a",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q1(b)",
+      "qid": "B-1b",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q2(a)",
+      "qid": "B-2a",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q2(b)",
+      "qid": "B-2b",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q3(a)",
+      "qid": "B-3a",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q3(b)",
+      "qid": "B-3b",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q4(a)",
+      "qid": "B-4a",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q4(b)",
+      "qid": "B-4b",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q5",
+      "qid": "B-5",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    },
+    {
+      "key_label": "Q6",
+      "qid": "B-6",
+      "score": 100.0,
+      "needs_confirmation": false,
+      "by_number": true
+    }
+  ],
+  "unaligned_key_blocks": [],
+  "rubrics": [
+    {
+      "qid": "A-a",
+      "part": "A",
+      "question": "Mention any two characteristics of a good software product.",
+      "max_marks": 2.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "any_n",
+          "point": "Mentions two characteristics of a good software product",
+          "n": 2,
+          "marks_each": 1.0,
+          "marks": 2.0,
+          "accepted": [
+            "Reliability",
+            "Maintainability"
+          ],
+          "alternatives_allowed": true,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q1",
+      "key_text": "Two characteristics of good software are:\n1. Reliability: The software should perform correctly and consistently.\n2. Maintainability: The software should be easy to modify, correct, and enhance.",
+      "alignment_score": 100.0,
+      "flags": [
+        "simplified"
+      ],
+      "reference": [
+        {
+          "id": "som9:ch1:1.1.1:p8:c2",
+          "source": "Sommerville 9e, §1.1.1, pp. 8-9",
+          "cosine": 0.64
+        },
+        {
+          "id": "som9:ch24:24.1:p656:c4",
+          "source": "Sommerville 9e, §24.1, pp. 656-657",
+          "cosine": 0.622
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "A-b",
+      "part": "A",
+      "question": "What is the Software Crisis?",
+      "max_marks": 2.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the Software Crisis as the difficulties in developing large and complex software systems within required time, cost, and quality constraints",
+          "n": 1,
+          "marks_each": 2.0,
+          "marks": 2.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q2",
+      "key_text": "The Software Crisis refers to the difficulties experienced in developing large and complex software systems within the required time, cost, and quality constraints.",
+      "alignment_score": 100.0,
+      "flags": [],
+      "reference": [
+        {
+          "id": "ghz2:ch1:1.2:p4:c4",
+          "source": "Ghezzi et al. 2e, §1.2, p. 4",
+          "cosine": 0.636
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": false
+    },
+    {
+      "qid": "A-c",
+      "part": "A",
+      "question": "Differentiate between functional and non-functional requirements with one example for each.",
+      "max_marks": 2.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines functional requirements as specifying what the system should do with an example",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Defines non-functional requirements as specifying how well the system should perform with an example",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q3",
+      "key_text": "- Functional requirements specify what the system should do, such as \"The system shall allow users to log in using a username and password.\"\n- Non-functional requirements specify how well the system should perform, such as \"The system shall respond to a user request within 2 seconds.\"",
+      "alignment_score": 100.0,
+      "flags": [],
+      "reference": [
+        {
+          "id": "som9:ch4:4.1.2:p87:c1",
+          "source": "Sommerville 9e, §4.1.2, p. 87",
+          "cosine": 0.729
+        },
+        {
+          "id": "som9:ch4:4.1.2:p89:c5",
+          "source": "Sommerville 9e, §4.1.2, pp. 89-90",
+          "cosine": 0.648
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": false
+    },
+    {
+      "qid": "A-d",
+      "part": "A",
+      "question": "What is requirements elicitation? Mention any two elicitation techniques.",
+      "max_marks": 2.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines requirements elicitation as the process of discovering, collecting, and understanding the requirements of stakeholders for a software system",
+          "n": 1,
+          "marks_each": 0.6667,
+          "marks": 0.6667,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Mentions any two elicitation techniques from the list: Interviews, Questionnaires",
+          "n": 2,
+          "marks_each": 0.6667,
+          "marks": 1.3333,
+          "accepted": [
+            "Interviews",
+            "Questionnaires"
+          ],
+          "alternatives_allowed": true,
+          "source_ids": [
+            "som9:ch4:4.5.2:p104:c2"
+          ]
+        }
+      ],
+      "key_label": "Q4",
+      "key_text": "Requirements elicitation is the process of discovering, collecting, and understanding the requirements of stakeholders for a software system.\nTwo elicitation techniques are:\n1. Interviews\n2. Questionnaires\nOther techniques include observation, brainstorming, and prototyping.",
+      "alignment_score": 100.0,
+      "flags": [],
+      "reference": [
+        {
+          "id": "som9:ch4:4.5:p100:c1",
+          "source": "Sommerville 9e, §4.5, pp. 100-101",
+          "cosine": 0.658
+        },
+        {
+          "id": "som9:ch4:4.5.2:p104:c2",
+          "source": "Sommerville 9e, §4.5.2, pp. 104-105",
+          "cosine": 0.61
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": false
+    },
+    {
+      "qid": "A-e",
+      "part": "A",
+      "question": "What is a Use Case in UML? Mention the purpose of an actor and system boundary in a Use Case diagram.",
+      "max_marks": 2.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines a use case as a specific functionality or service provided by a system to an external user or system",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Explains the purpose of an actor as representing an external user, device, or system that interacts with the software and explains the purpose of a system boundary as defining the scope of the system by showing which functionalities are ins",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q5",
+      "key_text": "A Use Case represents a specific functionality or service provided by a system to an external user or system.\n- Actor: Represents an external user, device, or system that interacts with the software.\n- System Boundary: Defines the scope of the system by showing which functionalities are inside the system.",
+      "alignment_score": 100.0,
+      "flags": [],
+      "reference": [
+        {
+          "id": "som9:ch5:5.2.2:p126:c1",
+          "source": "Sommerville 9e, §5.2.2, p. 126",
+          "cosine": 0.678
+        },
+        {
+          "id": "ghz2:ch5:5.5.1:p176:c8",
+          "source": "Ghezzi et al. 2e, §5.5.1, pp. 176-177",
+          "cosine": 0.651
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": false
+    },
+    {
+      "qid": "B-1a",
+      "part": "B",
+      "question": "Explain the Generic Process Framework of Software Engineering.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the Generic Process Framework as a common structure for software development that provides a systematic approach and can be adapted to different process models",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Explains the five major activities of the framework: Communication, Planning, Modeling, Construction, Deployment",
+          "n": 3,
+          "marks_each": 1.0,
+          "marks": 3.0,
+          "accepted": [
+            "Communication",
+            "Planning",
+            "Modeling",
+            "Construction",
+            "Deployment"
+          ],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q1(a)",
+      "key_text": "The Generic Process Framework provides a common structure for software development. It consists of the following major activities:\n1. Communication: Understanding customer requirements and defining the project's objectives.\n2. Planning: Estimating resources, cost, effort, and schedule and preparing a project plan.\n3. Modeling: Performing analysis and designing the software architecture, data, interfaces, and components.\n4. Construction: Coding the software and performing testing to identify and correct defects.\n5. Deployment: Delivering the software to customers, obtaining feedback, and providing support and maintenance.\nThese activities provide a systematic approach to developing software and can be adapted to different process models.",
+      "alignment_score": 100.0,
+      "flags": [
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "som9:ch2:2.1:p29:c1",
+          "source": "Sommerville 9e, §2.1, pp. 29-30",
+          "cosine": 0.699
+        },
+        {
+          "id": "som9:ch1:key-points:p24:c1",
+          "source": "Sommerville 9e, Ch. 1 Key points, p. 24",
+          "cosine": 0.73
+        },
+        {
+          "id": "som9:ch26:26.5:p722:c2",
+          "source": "Sommerville 9e, §26.5, p. 722",
+          "cosine": 0.623
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-1b",
+      "part": "B",
+      "question": "Discuss the Waterfall Model and Incremental Model. Give one advantage of each.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the Waterfall Model as a sequential software development model where each phase is completed before the next begins",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Lists the typical phases of the Waterfall Model: Requirements → Design → Implementation → Testing → Deployment → Maintenance",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Defines the Incremental Model as a model where software is developed and delivered in multiple small increments, each adding new functionality to the previous release",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "all",
+          "point": "Gives one advantage of the Waterfall Model: It is simple to understand and manage when requirements are stable and clearly defined; Gives one advantage of the Incremental Model: Customers can receive and use useful functionality early, and ",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q1(b)",
+      "key_text": "Waterfall Model:\nThe Waterfall Model is a sequential software development model in which each phase is completed before the next phase begins.\nTypical phases are:\nRequirements → Design → Implementation → Testing → Deployment → Maintenance\nAdvantage: It is simple to understand and manage when requirements are stable and clearly defined.\nIncremental Model:\nIn the Incremental Model, the software is developed and delivered in multiple small increments. Each increment adds new functionality to the previous release.\nAdvantage: Customers can receive and use useful functionality early, and feedback can be incorporated into later increments.",
+      "alignment_score": 100.0,
+      "flags": [
+        "criteria_merged"
+      ],
+      "reference": [
+        {
+          "id": "ghz2:ch7:7.4.1.2:p410:c8",
+          "source": "Ghezzi et al. 2e, §7.4.1.2, pp. 410-411",
+          "cosine": 0.67
+        },
+        {
+          "id": "ghz2:ch7:7.4.1.2:p413:c14",
+          "source": "Ghezzi et al. 2e, §7.4.1.2, p. 413",
+          "cosine": 0.656
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-2a",
+      "part": "B",
+      "question": "Explain the Spiral Model and Agile Scrum Model.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the Spiral Model as a risk-driven software development model that combines iterative development with systematic risk analysis",
+          "n": 1,
+          "marks_each": 0.5,
+          "marks": 0.5,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Explains the Spiral Model's cycle structure including planning, risk analysis, engineering, and customer evaluation",
+          "n": 1,
+          "marks_each": 0.5,
+          "marks": 0.5,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Defines the Agile Scrum Model as an Agile framework with incremental development through short iterations called Sprints",
+          "n": 1,
+          "marks_each": 0.5,
+          "marks": 0.5,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "any_n",
+          "point": "Lists and explains key Scrum elements: Product Backlog, Sprint, Daily Scrum, Sprint Review, Sprint Retrospective",
+          "n": 5,
+          "marks_each": 0.5,
+          "marks": 2.5,
+          "accepted": [
+            "Product Backlog",
+            "Sprint",
+            "Daily Scrum",
+            "Sprint Review",
+            "Sprint Retrospective"
+          ],
+          "alternatives_allowed": false,
+          "source_ids": [
+            "som9:ch3:3.4:p73:c3"
+          ]
+        }
+      ],
+      "key_label": "Q2(a)",
+      "key_text": "Spiral Model:\nThe Spiral Model is a risk-driven software development model that combines iterative development with systematic risk analysis.\nEach cycle generally includes:\n1. Planning and objective setting\n2. Risk analysis\n3. Engineering and development\n4. Customer evaluation and planning for the next cycle\nIt is suitable for large and high-risk projects.\nAgile Scrum Model:\nScrum is an Agile framework in which software is developed incrementally through short iterations called Sprints. A Sprint generally lasts 1–4 weeks.\nImportant Scrum elements include:\n- Product Backlog: List of required features and work.\n- Sprint: Short development cycle.\n- Daily Scrum: Short daily team meeting.\n- Sprint Review: Demonstration of completed work.\n- Sprint Retrospective: Team discussion to improve the development process.\nScrum emphasizes customer feedback, teamwork, adaptability, and frequent delivery of working software.",
+      "alignment_score": 100.0,
+      "flags": [
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "som9:ch3:3.4:p73:c3",
+          "source": "Sommerville 9e, §3.4, pp. 73-74",
+          "cosine": 0.667
+        },
+        {
+          "id": "som9:ch2:2.3.3:p48:c1",
+          "source": "Sommerville 9e, §2.3.3, pp. 48-49",
+          "cosine": 0.63
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-2b",
+      "part": "B",
+      "question": "What is a Feasibility Study? Explain its major types.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines a feasibility study as determining whether a proposed software project is practical and worth implementing before significant development resources are committed",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Explains the types of feasibility including Technical, Economic, Operational, Legal, and Schedule",
+          "n": 3,
+          "marks_each": 1.0,
+          "marks": 3.0,
+          "accepted": [
+            "Technical Feasibility",
+            "Economic Feasibility",
+            "Operational Feasibility",
+            "Legal Feasibility",
+            "Schedule Feasibility"
+          ],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q2(b)",
+      "key_text": "A Feasibility Study determines whether a proposed software project is practical and worth implementing before significant development resources are committed.\nMajor types are:\n1. Technical Feasibility: Determines whether the required hardware, software, technology, and technical skills are available.\n2. Economic Feasibility: Evaluates whether the expected benefits justify the development and operational costs.\n3. Operational Feasibility: Determines whether the proposed system can effectively operate within the organization's existing environment and meet user needs.\n4. Legal Feasibility: Checks compliance with applicable laws, regulations, licenses, contracts, and data-protection requirements.\n5. Schedule Feasibility: Determines whether the project can be completed within the required time frame.\nA feasibility study helps management decide whether to proceed, modify, or reject the proposed software project.",
+      "alignment_score": 100.0,
+      "flags": [
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "ghz2:ch7:7.3:p391:c2",
+          "source": "Ghezzi et al. 2e, §7.3, pp. 391-392",
+          "cosine": 0.683
+        },
+        {
+          "id": "ghz2:ch7:7.3:p391:c3",
+          "source": "Ghezzi et al. 2e, §7.3, pp. 391-392",
+          "cosine": 0.693
+        },
+        {
+          "id": "ghz2:ch7:7.4.1:p404:c3",
+          "source": "Ghezzi et al. 2e, §7.4.1, p. 404",
+          "cosine": 0.608
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-3a",
+      "part": "B",
+      "question": "Write the major requirements elicitation techniques used in Requirements Engineering.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines requirements elicitation as the process of gathering requirements from customers, users, and other stakeholders",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Lists five major requirements elicitation techniques: Interviews, Questionnaires, Observation, Brainstorming, Prototyping",
+          "n": 3,
+          "marks_each": 1.0,
+          "marks": 3.0,
+          "accepted": [
+            "Interviews",
+            "Questionnaires",
+            "Observation",
+            "Brainstorming",
+            "Prototyping"
+          ],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q3(a)",
+      "key_text": "Requirements elicitation is the process of gathering requirements from customers, users, and other stakeholders.\nImportant techniques include:\n1. Interviews: Direct discussions with stakeholders to understand their needs, expectations, and problems.\n2. Questionnaires: A set of structured questions distributed to a large number of users to collect information efficiently.\n3. Observation: Analysts observe users performing their actual tasks to identify requirements that may not be explicitly stated.\n4. Brainstorming: Stakeholders and developers generate and discuss ideas collectively to identify possible requirements.\n5. Prototyping: A preliminary version of the system is developed to help users visualize the system and provide feedback.\nThese techniques can be combined to obtain complete and accurate requirements.",
+      "alignment_score": 100.0,
+      "flags": [
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "som9:ch4:4.5:p100:c1",
+          "source": "Sommerville 9e, §4.5, pp. 100-101",
+          "cosine": 0.696
+        },
+        {
+          "id": "som9:ch4:4.5:p101:c2",
+          "source": "Sommerville 9e, §4.5, pp. 101-102",
+          "cosine": 0.689
+        },
+        {
+          "id": "som9:ch4:key-points:p115:c1",
+          "source": "Sommerville 9e, Ch. 4 Key points, p. 115",
+          "cosine": 0.648
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-3b",
+      "part": "B",
+      "question": "Construct a decision table for an online library book issue system based on the following conditions: a student can borrow a book only if the student is a valid member and has no overdue books. If both conditions are satisfied, the book is issued; otherwise, the request is rejected.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines the two conditions: student is a valid member and student has no overdue books",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Identifies the two actions: issue the book and reject the request",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Constructs a decision table with conditions and actions in a clear format",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "all",
+          "point": "Lists the rules where both conditions are satisfied and the book is issued, and all other cases result in rejection",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q3(b)",
+      "key_text": "The conditions are:\n- C1: Student is a valid member.\n- C2: Student has no overdue books.\nThe actions are:\n- A1: Issue the book.\n- A2: Reject the request.\nDecision Table:\nConditions / Actions\tRule 1\tRule 2\tRule 3\tRule 4\nValid member? (C1)\tY\tY\tN\tN\nNo overdue books? (C2)\tY\tN\tY\tN\nIssue book (A1)\tX\t–\t–\t–\nReject request (A2)\t–\tX\tX\tX\nExplanation:\nThe book is issued only when both C1 and C2 are true. In all other combinations, the request is rejected. The decision table clearly represents the relationship between conditions and system actions.",
+      "alignment_score": 100.0,
+      "flags": [
+        "dropped_unsupported_items",
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "ghz2:ch5:5.5.1:p173:c3",
+          "source": "Ghezzi et al. 2e, §5.5.1, pp. 173-174",
+          "cosine": 0.636
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-4a",
+      "part": "B",
+      "question": "A college wants to develop an online course registration system. Identify suitable functional and non-functional requirements for the system and explain the difference between them.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Identifies functional requirements such as student login, course search, prerequisite checking, and course registration/cancellation",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Identifies non-functional requirements such as response time, user access authorization, and system availability",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Explains the difference between functional and non-functional requirements by stating that functional requirements specify system services and behaviors, while non-functional requirements specify quality attributes and constraints like perf",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "all",
+          "point": "Lists at least three functional requirements and three non-functional requirements as specified in the model answer",
+          "n": 1,
+          "marks_each": 1.0,
+          "marks": 1.0,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q4(a)",
+      "key_text": "For an online course registration system, suitable requirements are:\nFunctional Requirements:\n1. The system shall allow students to log in using their credentials.\n2. The system shall allow students to search and select courses.\n3. The system shall check course prerequisites before registration.\n4. The system shall allow students to view and cancel registered courses.\nNon-functional Requirements:\n1. The system should provide a response within 2 seconds under normal load.\n2. Only authorized users should be allowed to access student information.\n3. The system should be available 24 × 7, except during scheduled maintenance.\nDifference:\nFunctional requirements specify the services or functions the system must provide, whereas non-functional requirements specify quality attributes and constraints such as performance, security, and availability.",
+      "alignment_score": 100.0,
+      "flags": [
+        "dropped_unsupported_items",
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "som9:ch4:4.1:p84:c1",
+          "source": "Sommerville 9e, §4.1, pp. 84-85",
+          "cosine": 0.713
+        },
+        {
+          "id": "som9:ch4:4.1.2:p88:c3",
+          "source": "Sommerville 9e, §4.1.2, pp. 88-89",
+          "cosine": 0.64
+        },
+        {
+          "id": "som9:ch4:4.1.2:p87:c1",
+          "source": "Sommerville 9e, §4.1.2, p. 87",
+          "cosine": 0.652
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-4b",
+      "part": "B",
+      "question": "Explain the structure and characteristics of a good Software Requirements Specification (SRS).",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines an SRS as a document that describes the functional and non-functional requirements of a software system",
+          "n": 1,
+          "marks_each": 0.8,
+          "marks": 0.8,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "all",
+          "point": "Explains the structure of an SRS with sections including Introduction, Overall Description, Specific Requirements, and Appendices/Supporting Information",
+          "n": 1,
+          "marks_each": 0.8,
+          "marks": 0.8,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "any_n",
+          "point": "Lists characteristics of a good SRS including Correct, Complete, Unambiguous, Consistent, Verifiable, and Traceable",
+          "n": 3,
+          "marks_each": 0.8,
+          "marks": 2.4,
+          "accepted": [
+            "Correct",
+            "Complete",
+            "Unambiguous",
+            "Consistent",
+            "Verifiable",
+            "Traceable"
+          ],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q4(b)",
+      "key_text": "An SRS (Software Requirements Specification) is a document that describes the functional and non-functional requirements of a software system.\nTypical SRS Structure:\n1. Introduction: Purpose, scope, definitions, and references.\n2. Overall Description: Product perspective, users, constraints, and assumptions.\n3. Specific Requirements: Functional requirements, non-functional requirements, interfaces, and system constraints.\n4. Appendices/Supporting Information: Additional relevant information.\nCharacteristics of a Good SRS:\n- Correct: Represents actual stakeholder needs.\n- Complete: Contains all necessary requirements.\n- Unambiguous: Each requirement has only one interpretation.\n- Consistent: Requirements do not conflict with each other.\n- Verifiable: Requirements can be tested or verified.\n- Traceable: Each requirement can be tracked throughout development.",
+      "alignment_score": 100.0,
+      "flags": [
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "som9:ch4:4.2:p91:c1",
+          "source": "Sommerville 9e, §4.2, pp. 91-92",
+          "cosine": 0.757
+        },
+        {
+          "id": "ghz2:ch5:5.8:p258:c1",
+          "source": "Ghezzi et al. 2e, §5.8, p. 258",
+          "cosine": 0.634
+        },
+        {
+          "id": "som9:ch4:4.3.2:p97:c1",
+          "source": "Sommerville 9e, §4.3.2, p. 97",
+          "cosine": 0.632
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-5",
+      "part": "B",
+      "question": "Develop a Use Case model for an Online Library Management System. Identify suitable actors, use cases, and explain the relationships between the use cases.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Identifies three actors: Student/Member, Librarian, Administrator",
+          "n": 1,
+          "marks_each": 0.6667,
+          "marks": 0.6667,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Lists at least three major use cases including Login, Search Book, Issue Book, Return Book, Reserve Book, Manage Books, Manage Members, Generate Reports",
+          "n": 3,
+          "marks_each": 0.6667,
+          "marks": 2.0001,
+          "accepted": [
+            "Login",
+            "Search Book",
+            "Issue Book",
+            "Return Book",
+            "Reserve Book",
+            "Manage Books",
+            "Manage Members",
+            "Generate Reports"
+          ],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Explains at least one relationship between use cases using <<include>> or <<extend>> or Generalization",
+          "n": 1,
+          "marks_each": 0.6667,
+          "marks": 0.6667,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "all",
+          "point": "States that actors are outside the system boundary and use cases are inside the system boundary",
+          "n": 1,
+          "marks_each": 0.6667,
+          "marks": 0.6665,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q5",
+      "key_text": "For an Online Library Management System, the following actors and use cases can be identified:\nActors:\n1. Student/Member\n2. Librarian\n3. Administrator\nMajor Use Cases:\n- Login\n- Search Book\n- Issue Book\n- Return Book\n- Reserve Book\n- Manage Books\n- Manage Members\n- Generate Reports\nPossible Relationships:\n- <<include>>: Issue Book can include Check Member Validity because member validity must always be checked.\n- <<extend>>: Reserve Book can extend Search Book when the required book is unavailable.\n- Generalization: Student and Faculty can be specialized types of a general Member actor.\nSystem Boundary:\nAll library-related use cases are placed inside the Library Management System boundary, while Student, Librarian, and Administrator remain outside the boundary as actors.\nUse Case Diagram (Page 7):\nThe diagram represents Member as a general actor, with Student and Faculty as specialized actors. It also shows the library functions within the system boundary.",
+      "alignment_score": 100.0,
+      "flags": [
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "ghz2:ch5:5.5.1:p177:c9",
+          "source": "Ghezzi et al. 2e, §5.5.1, pp. 177-178",
+          "cosine": 0.683
+        },
+        {
+          "id": "som9:ch4:4.5.4:p107:c3",
+          "source": "Sommerville 9e, §4.5.4, pp. 107-108",
+          "cosine": 0.63
+        },
+        {
+          "id": "som9:ch5:5.2:p124:c1",
+          "source": "Sommerville 9e, §5.2, p. 124",
+          "cosine": 0.651
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    },
+    {
+      "qid": "B-6",
+      "part": "B",
+      "question": "Draw a UML Class Diagram for a simple Online Shopping System and explain the major classes and relationships.",
+      "max_marks": 4.0,
+      "source": "key",
+      "criteria": [
+        {
+          "id": "c1",
+          "kind": "all",
+          "point": "Defines a UML Class Diagram as showing classes and their relationships in an Online Shopping System",
+          "n": 1,
+          "marks_each": 0.5714,
+          "marks": 0.5714,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c2",
+          "kind": "any_n",
+          "point": "Lists the major classes: Customer, Order, OrderItem, Product",
+          "n": 4,
+          "marks_each": 0.5714,
+          "marks": 2.2856,
+          "accepted": [
+            "Customer",
+            "Order",
+            "OrderItem",
+            "Product"
+          ],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c3",
+          "kind": "all",
+          "point": "Explains the relationships between classes: one customer can place multiple orders, one order contains multiple order items, each order item refers to one product",
+          "n": 1,
+          "marks_each": 0.5714,
+          "marks": 0.5714,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        },
+        {
+          "id": "c4",
+          "kind": "all",
+          "point": "Includes attributes and methods for each class in the diagram",
+          "n": 1,
+          "marks_each": 0.5714,
+          "marks": 0.5716,
+          "accepted": [],
+          "alternatives_allowed": false,
+          "source_ids": []
+        }
+      ],
+      "key_label": "Q6",
+      "key_text": "A simple Online Shopping System can contain the following classes:\n1. Customer\n2. Order\n3. OrderItem\n4. Product\nExplanation:\n- Customer: Stores customer information and can place orders.\n- Order: Represents an order placed by a customer.\n- OrderItem: Represents individual products included in an order.\n- Product: Contains details such as product ID, name, and price.\n- A Customer can place multiple Orders.\n- An Order contains multiple OrderItems.\n- Each OrderItem refers to a Product.\nThus, the class diagram represents the static structure of the Online Shopping System and the relationships between its classes.\nUML Class Diagram (Page 8):\nThe diagram shows the following relationships:\n- Customer (1) → Order (*): One customer can place multiple orders.\n- Order (1) → OrderItem (*): One order contains multiple order items.\n- OrderItem (*) → Product (1): Each order item refers to one product.\nThe class diagram includes attributes and methods for Customer, Order, OrderItem, and Product.",
+      "alignment_score": 100.0,
+      "flags": [
+        "n_inferred"
+      ],
+      "reference": [
+        {
+          "id": "som9:ch5:5.3.1:p129:c1",
+          "source": "Sommerville 9e, §5.3.1, pp. 129-130",
+          "cosine": 0.663
+        },
+        {
+          "id": "ghz2:ch4:4.6:p146:c12",
+          "source": "Ghezzi et al. 2e, §4.6, p. 146",
+          "cosine": 0.624
+        }
+      ],
+      "prompt_version": "rubric-v1",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "edited": false,
+      "needs_review": true
+    }
+  ]
+}
