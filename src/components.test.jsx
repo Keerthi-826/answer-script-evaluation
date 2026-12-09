@@ -100,6 +100,39 @@ describe("RubricReview (real rubrics)", () => {
     expect(container.querySelectorAll(".rubric-card.needs-review").length).toBeGreaterThan(0);
   });
 
+  it("rebuilds rubrics with a selected marking scheme", async () => {
+    mockFetch(() => json({ ...rubrics, alignment: [] }));
+    const onRebuild = vi.fn();
+    render(
+      <RubricReview
+        examId="feb4460eaf88"
+        onRegrade={() => {}}
+        onRebuild={onRebuild}
+      />,
+    );
+    await waitFor(() => expect(screen.getByText(/No question-answer blocks were recognized/)).toBeTruthy());
+    const file = new File(["Q1. Define a process.\nAnswer: A process."], "key.txt", { type: "text/plain" });
+    fireEvent.change(screen.getByLabelText("Marking scheme to rebuild rubrics"), {
+      target: { files: [file] },
+    });
+    const button = screen.getByText("Rebuild rubrics");
+    expect(button.disabled).toBe(false);
+    fireEvent.click(button);
+    expect(onRebuild).toHaveBeenCalledWith(file);
+  });
+
+  it("reloads rubrics after a rebuild completes", async () => {
+    const fetchMock = mockFetch(() => json(rubrics));
+    const { rerender } = render(
+      <RubricReview examId="feb4460eaf88" onRegrade={() => {}} refreshKey={0} />,
+    );
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    rerender(
+      <RubricReview examId="feb4460eaf88" onRegrade={() => {}} refreshKey={1} />,
+    );
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+  });
+
   it("blocks saving until the marks add up, then sends the edit", async () => {
     const calls = [];
     mockFetch((url, options) => {

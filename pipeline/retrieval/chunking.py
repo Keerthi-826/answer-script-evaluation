@@ -75,6 +75,7 @@ def _windows(total: int) -> list[tuple[int, int]]:
 
 def chunk_blocks(blocks: list[Block], profile: BookProfile) -> list[Chunk]:
     chunks: list[Chunk] = []
+    id_counts: dict[str, int] = {}
     i = 0
     while i < len(blocks):
         first = blocks[i]
@@ -100,9 +101,16 @@ def chunk_blocks(blocks: list[Block], profile: BookProfile) -> list[Chunk]:
             continue
         for n, (start, end) in enumerate(_windows(len(words)), start=1):
             page_start, page_end = pages[start], pages[end - 1]
+            base_id = (
+                f"{profile.book_id}:ch{first.chapter}:{first.section}:"
+                f"p{page_start}:c{n}"
+            )
+            occurrence = id_counts.get(base_id, 0) + 1
+            id_counts[base_id] = occurrence
+            chunk_id = base_id if occurrence == 1 else f"{base_id}:dup{occurrence}"
             chunks.append(
                 Chunk(
-                    id=f"{profile.book_id}:ch{first.chapter}:{first.section}:p{page_start}:c{n}",
+                    id=chunk_id,
                     book=profile.book_id,
                     cite=profile.cite,
                     chapter=first.chapter,

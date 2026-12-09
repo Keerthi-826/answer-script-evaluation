@@ -465,9 +465,10 @@ export function RubricCard({ rubric, examId, onSaved }) {
   );
 }
 
-export function RubricReview({ examId, onRegrade, busy }) {
+export function RubricReview({ examId, onRegrade, onRebuild, refreshKey, busy }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [keyFile, setKeyFile] = useState(null);
 
   useEffect(() => {
     setData(null);
@@ -479,7 +480,7 @@ export function RubricReview({ examId, onRegrade, busy }) {
         setData(body);
       })
       .catch((requestError) => setError(requestError.message));
-  }, [examId]);
+  }, [examId, refreshKey]);
 
   function replace(updated) {
     setData((current) => ({
@@ -497,15 +498,38 @@ export function RubricReview({ examId, onRegrade, busy }) {
         <div>
           <h2>Rubrics</h2>
           <p className="mapping-help">
-            {data.rubrics.length} questions, {review} marked for review. Edit a rubric, save it, then re-grade.
+            {data.rubrics.length} questions, {review} marked for review. Edit and save rubrics, or rebuild
+            them from the marking scheme before re-grading.
           </p>
         </div>
         <div className="mapping-actions">
           <button className="download-button" disabled={busy} onClick={onRegrade}>
             Re-grade with these rubrics
           </button>
+          <label>
+            Marking scheme
+            <input
+              aria-label="Marking scheme to rebuild rubrics"
+              type="file"
+              accept=".pdf,.txt,.md,application/pdf,text/plain"
+              onChange={(event) => setKeyFile(event.target.files?.[0] || null)}
+            />
+          </label>
+          <button
+            className="download-button"
+            disabled={busy || !keyFile}
+            onClick={() => onRebuild?.(keyFile)}
+          >
+            Rebuild rubrics
+          </button>
         </div>
       </div>
+      {data.alignment?.length === 0 && (
+        <p className="mapping-help">
+          No question-answer blocks were recognized in the key. Use headings like “Q1. …” and “Answer: …”;
+          otherwise generated rubrics will rely on textbook evidence.
+        </p>
+      )}
       {data.rubrics.map((rubric) => (
         <RubricCard key={rubric.qid} rubric={rubric} examId={examId} onSaved={replace} />
       ))}

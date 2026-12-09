@@ -4,7 +4,6 @@ dist/
 __pycache__/
 .pytest_cache/
 .env
-.env.*
 docs/*.pdf
 docs/*.txt
 docs/*.md

@@ -13,7 +13,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-import faiss
 import numpy as np
 from rank_bm25 import BM25Okapi
 
@@ -22,6 +21,7 @@ from pipeline import llm, storage
 from .chunking import Chunk, chunk_blocks
 from .extract import extract_pages, pdf_hash
 from .structure import BookProfile, GhezziProfile, SommervilleProfile, structure_book
+from . import supabase_store
 
 EMBED_MODEL = "bge-m3"
 EMBED_SAVE_EVERY = 8  # batches between cache saves (so an interrupted build resumes)
@@ -150,7 +150,6 @@ def build_kb(
     progress: Progress | None = None,
     ocr_workers: int = 4,
 ) -> dict:
-    folder = kb_dir(kb_id, base)
     chunks: list[Chunk] = []
     books_info = []
     for source in sources:
@@ -181,6 +180,10 @@ def build_kb(
     cache = EmbeddingCache(shared, EMBED_MODEL)
     vectors = embed_chunks(chunks, cache, ollama_url, progress)
 
+    if supabase_store.enabled():
+        return supabase_store.store_kb(kb_id, chunks, vectors, books_info)
+
+    folder = kb_dir(kb_id, base)
     return write_kb(folder, kb_id, chunks, vectors, books_info)
 
 
@@ -192,6 +195,8 @@ def write_kb(
     books_info: list[dict],
 ) -> dict:
     """Write chunks, the FAISS index, the BM25 index and the manifest."""
+    import faiss
+
     index = faiss.IndexFlatIP(vectors.shape[1])
     index.add(vectors)
     faiss.write_index(index, str(folder / "faiss.index"))
@@ -231,11 +236,22 @@ DEFAULT_KBS = {
 
 def find_pdf(pattern: str) -> Path:
     root = Path(__file__).resolve().parents[2]
-    for folder in (storage.DATA_DIR / "textbooks", root / "docs"):
-        found = sorted(folder.glob(pattern))
-        if found:
-            return found[0]
-    raise FileNotFoundError(f"No PDF matching {pattern!r} in data/textbooks or docs")
+    patterns = [pattern]
+    if pattern == "Ian-Sommerville*.pdf":
+        patterns.append("*Sommerville*.pdf")
+    folders = (
+        storage.DATA_DIR / "textbooks",
+        storage.DATA_DIR,
+        root / "docs",
+    )
+    for candidate_pattern in patterns:
+        for folder in folders:
+            found = sorted(folder.glob(candidate_pattern))
+            if found:
+                return found[0]
+    raise FileNotFoundError(
+        f"No PDF matching {pattern!r} in data, data/textbooks, or docs"
+    )
 
 
 def _cli() -> None:

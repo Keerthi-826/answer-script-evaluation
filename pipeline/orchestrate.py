@@ -20,6 +20,11 @@ Publish = Callable[..., None]
 
 
 def list_knowledge_bases(base: Path | None = None) -> list[dict[str, Any]]:
+    from pipeline.retrieval import supabase_store
+
+    if supabase_store.enabled():
+        return supabase_store.list_knowledge_bases()
+
     root = (base or storage.DATA_DIR) / "kb"
     found = []
     if root.exists():

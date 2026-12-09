@@ -35,6 +35,7 @@ export default function App() {
   const [jobId, setJobId] = useState("");
   const [examId, setExamId] = useState("");
   const [rubricProgress, setRubricProgress] = useState(null);
+  const [rubricRefresh, setRubricRefresh] = useState(0);
   const [live, setLive] = useState([]);
   const [evaluation, setEvaluation] = useState(null);
   const [tab, setTab] = useState("scorecard");
@@ -132,6 +133,7 @@ export default function App() {
       setRunning(false);
       source.close();
       refreshPrevious();
+      setRubricRefresh((current) => current + 1);
     });
     source.addEventListener("job_error", (event) => {
       if (event.data) setError(JSON.parse(event.data).message);
@@ -185,6 +187,29 @@ export default function App() {
       const response = await fetch(`${API_URL}/api/jobs/${jobId}/evaluate`, { method: "POST", body: form });
       const body = await response.json();
       if (!response.ok) throw new Error(body.detail || "Could not start grading.");
+      listen(body.job_id);
+    } catch (requestError) {
+      setError(requestError.message);
+      setRunning(false);
+    }
+  }
+
+  async function rebuildRubrics(file) {
+    if (!examId || !file) return;
+    setRunning(true);
+    setError("");
+    setStatus("Rebuilding rubrics from the marking scheme…");
+    const form = new FormData();
+    form.append("key_file", file);
+    form.append("kb_id", kbId);
+    form.append("force", "true");
+    try {
+      const response = await fetch(`${API_URL}/api/exams/${examId}/rubrics`, {
+        method: "POST",
+        body: form,
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.detail || "Could not rebuild rubrics.");
       listen(body.job_id);
     } catch (requestError) {
       setError(requestError.message);
@@ -441,7 +466,15 @@ export default function App() {
           busy={running}
         />
       )}
-      {activeTab === "rubrics" && examId && <RubricReview examId={examId} onRegrade={regrade} busy={running} />}
+      {activeTab === "rubrics" && examId && (
+        <RubricReview
+          examId={examId}
+          onRegrade={regrade}
+          onRebuild={rebuildRubrics}
+          refreshKey={rubricRefresh}
+          busy={running}
+        />
+      )}
       {activeTab === "mapping" && matched && <MappingResults markdown={matched} />}
 
       {activeTab === "pages" && hasPages && (

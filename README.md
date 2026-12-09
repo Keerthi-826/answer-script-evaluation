@@ -40,11 +40,11 @@ marking scheme (txt) ─┘    read+match     retrieve +     grade          veri
 | Frontend | **React 18** + **Vite 6** (plain JS/JSX, no UI framework) |
 | Local LLMs | **Ollama**: `qwen3-vl:4b-instruct` (handwriting OCR, answer matching, page-image diagram check), `qwen3:4b-instruct-2507-q4_K_M` (rubrics and grading), `gemma3:4b` (independent verifier re-grade) |
 | Embeddings | `bge-m3` (1024-dimensional) through Ollama |
-| Retrieval | **FAISS** (dense vectors) + **BM25** (`rank-bm25`) hybrid search over textbook chunks |
+| Retrieval | Local: **FAISS** + **BM25**; Supabase: **pgvector HNSW** + **BM25** hybrid search |
 | PDF / images | PyMuPDF (render pages, read text), Pillow, optional Tesseract OCR for scanned textbooks |
 | Text matching | RapidFuzz (fuzzy matching of answers to questions and pages) |
 | Tests | **pytest** (backend), **Vitest** + jsdom + Testing Library (frontend) |
-| Storage | Plain files under `data/` (JSON, JSONL, FAISS index, PDFs). No database. |
+| Storage | Local files under `data/`, or optional Supabase storage for the textbook knowledge base |
 
 ---
 
@@ -88,6 +88,46 @@ This writes `data/kb/<kb_id>/` (`chunks.jsonl`, `faiss.index`, `bm25.pkl`, `mani
 300 words with 50 words of overlap, tagged with book, chapter, section and page range so every quote can be
 cited. Without a knowledge base the system still grades; the rubrics just have no textbook support.
 
+### Store the knowledge base in Supabase
+
+The application still extracts/OCRs the PDFs, chunks the text, and creates embeddings. Set
+`KB_STORAGE=supabase` to store the chunks, metadata, vectors, and manifest in Supabase instead of
+writing the local KB index files. Dense candidates are retrieved with Supabase's pgvector HNSW index;
+the application builds BM25 from downloaded chunk text, then combines and reranks both candidate sets.
+Only candidate embeddings are fetched for cosine filtering and MMR. OCR and embedding caches remain
+under `data/textbooks/`.
+
+1. In Supabase, open **SQL Editor** and run [`supabase/kb_schema.sql`](./supabase/kb_schema.sql).
+   If you already created the tables, rerun this script to add the search RPC functions; it will not
+   delete the existing KB rows.
+2. Copy `.env.example` to `.env` in the project root and fill in the project URL and server-side secret
+   key (`sb_secret_...`). Do not use the publishable key, put the secret in frontend code, or commit it.
+   The `.env` file is git-ignored.
+
+   ```powershell
+   Copy-Item .env.example .env
+   notepad .env
+   $env:PYTHONPATH = "."
+   ```
+
+3. Install dependencies if needed. Ensure Ollama is running with `bge-m3`, then build both textbooks:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m pipeline.retrieval.index --kb se-sommerville9-ghezzi2
+   ```
+
+   The builder finds the Sommerville and Ghezzi PDFs in `data/` or `data/textbooks/`. The resulting KB
+   rows are stored in Supabase; the source PDFs and processing caches remain local.
+4. Search the Supabase-backed KB from the application environment:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pipeline.retrieval.search "what is the software crisis" -k 5
+   ```
+
+Unset `KB_STORAGE` or set it to `local` to use the original file-based KB. Supabase credentials are
+required whenever `KB_STORAGE=supabase`.
+
 Try a search from the terminal:
 
 ```powershell
@@ -121,6 +161,8 @@ Settings can be changed with environment variables: `QWEN_MODEL` (OCR/matching m
 2. Tick **Grade after mapping** to grade, and **Verify with a second model** to run Agent 4.
 3. Pick the textbook set and press **Map and grade**. Progress bars and the scorecard fill in live.
 4. Tabs: **Scorecard**, **Review (N)**, **Rubrics**, **Mapping**, **Source pages**.
+   In **Rubrics**, use **Rebuild rubrics** with a marking scheme to regenerate saved, unedited rubrics;
+   **Re-grade with these rubrics** only reuses what is currently saved.
 5. **Earlier jobs** reopens a saved job. **Re-grade** re-runs grading on a saved mapping without redoing OCR.
    **Verify again** re-runs Agent 4 on a saved job.
 
